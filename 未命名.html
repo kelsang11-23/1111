@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>西藏旅游攻略 - 探索世界屋脊的神秘</title>
+  <!-- 引入外部资源 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  
+  <!-- 配置Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1E40AF', // 藏蓝色
+            secondary: '#F59E0B', // 金色
+            accent: '#3B82F6', // 亮蓝色
+            light: '#F3F4F6', // 浅色背景
+            dark: '#1F2937' // 深色文字
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      }
+      .bg-blur {
+        backdrop-filter: blur(8px);
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+      .card-hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans bg-light text-dark">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed w-full z-50 transition-all duration-300">
+    <nav class="bg-primary/90 bg-blur text-white py-4 px-6 md:px-12">
+      <div class="container mx-auto flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+          <i class="fa fa-mountain text-2xl text-secondary"></i>
+          <span class="text-xl font-bold">西藏旅游攻略</span>
+        </div>
+        
+        <!-- 桌面导航 -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#home" class="hover:text-secondary transition-colors">首页</a>
+          <a href="#attractions" class="hover:text-secondary transition-colors">景点</a>
+          <a href="#routes" class="hover:text-secondary transition-colors">路线</a>
+          <a href="#gallery" class="hover:text-secondary transition-colors">风景</a>
+          <a href="#info" class="hover:text-secondary transition-colors">旅游指南</a>
+        </div>
+        
+        <!-- 移动端菜单按钮 -->
+        <button id="menu-toggle" class="md:hidden text-white focus:outline-none">
+          <i class="fa fa-bars text-xl"></i>
+        </button>
+      </div>
+      
+      <!-- 移动端导航菜单 -->
+      <div id="mobile-menu" class="md:hidden hidden mt-4 bg-primary/95 rounded-lg p-4">
+        <div class="flex flex-col space-y-4">
+          <a href="#home" class="hover:text-secondary transition-colors">首页</a>
+          <a href="#attractions" class="hover:text-secondary transition-colors">景点</a>
+          <a href="#routes" class="hover:text-secondary transition-colors">路线</a>
+          <a href="#gallery" class="hover:text-secondary transition-colors">风景</a>
+          <a href="#info" class="hover:text-secondary transition-colors">旅游指南</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 英雄区域 -->
+  <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <div class="swiper-container h-full w-full">
+        <div class="h-full w-full bg-cover bg-center" style="background-image: url('https://picsum.photos/id/29/1920/1080');"></div>
+      </div>
+      <div class="absolute inset-0 bg-dark/40"></div>
+    </div>
+    
+    <div class="container mx-auto px-6 z-10 text-center">
+      <h1 class="text-[clamp(2.5rem,6vw,4.5rem)] font-bold text-white mb-6 text-shadow leading-tight">
+        探索世界屋脊的神秘
+      </h1>
+      <p class="text-[clamp(1rem,2vw,1.25rem)] text-white/90 mb-10 max-w-3xl mx-auto text-shadow">
+        西藏，一个充满神秘与圣洁的地方，蓝天白云下的雪山草原，寺庙经幡中的信仰力量，等待您的探索
+      </p>
+      
+      <!-- 位置搜索框 -->
+      <div class="max-w-2xl mx-auto bg-white/90 rounded-full shadow-2xl p-2 flex items-center">
+        <i class="fa fa-map-marker text-primary ml-4 text-xl"></i>
+        <input 
+          type="text" 
+          id="location-input" 
+          placeholder="输入您的位置，查找附近景点..." 
+          class="flex-1 py-3 px-4 outline-none text-dark"
+        >
+        <button id="search-btn" class="bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-full transition-colors">
+          <i class="fa fa-search mr-2"></i>搜索
+        </button>
+      </div>
+    </div>
+    
+    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+      <a href="#attractions" class="flex flex-col items-center">
+        <span class="mb-2">探索景点</span>
+        <i class="fa fa-angle-down text-2xl"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 热门景点 -->
+  <section id="attractions" class="py-20 px-6 bg-white">
+    <div class="container mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">西藏热门景点</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">
+          西藏拥有众多令人惊叹的自然景观和人文遗产，每一处都有其独特的魅力和故事
+        </p>
+      </div>
+      
+      <!-- 景点分类 -->
+      <div class="flex flex-wrap justify-center gap-4 mb-12">
+        <button class="attraction-filter active px-6 py-2 rounded-full bg-primary text-white">全部</button>
+        <button class="attraction-filter px-6 py-2 rounded-full bg-gray-200 hover:bg-gray-300 transition-colors">自然景观</button>
+        <button class="attraction-filter px-6 py-2 rounded-full bg-gray-200 hover:bg-gray-300 transition-colors">人文古迹</button>
+        <button class="attraction-filter px-6 py-2 rounded-full bg-gray-200 hover:bg-gray-300 transition-colors">宗教圣地</button>
+      </div>
+      
+      <!-- 景点卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 布达拉宫 -->
+        <div class="attraction-card card-hover rounded-xl overflow-hidden shadow-lg bg-white" data-category="人文古迹,宗教圣地">
+          <div class="relative h-60">
+            <img src="https://picsum.photos/id/10/800/600" alt="布达拉宫" class="w-full h-full object-cover">
+            <div class="absolute top-4 right-4 bg-secondary text-white text-sm font-bold px-3 py-1 rounded-full">
+              必去
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-3">
+              <h3 class="text-xl font-bold">布达拉宫</h3>
+              <div class="flex items-center text-yellow-500">
+                <i class="fa fa-star"></i>
+                <span class="ml-1 text-gray-700">4.9</span>
+              </div>
+            </div>
+            <p class="text-gray-600 mb-4 line-clamp-3">
+              世界上海拔最高的宫殿群，集宫殿、城堡和寺院于一体，是藏式古建筑的杰出代表，世界文化遗产之一。
+            </p>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center text-gray-500">
+                <i class="fa fa-map-marker mr-2"></i>
+                <span>拉萨市</span>
+              </div>
+              <button class="text-primary hover:text-primary/80 font-medium flex items-center">
+                查看详情 <i class="fa fa-arrow-right ml-2"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 纳木错 -->
+        <div class="attraction-card card-hover rounded-xl overflow-hidden shadow-lg bg-white" data-category="自然景观">
+          <div class="relative h-60">
+            <img src="https://picsum.photos/id/28/800/600" alt="纳木错" class="w-full h-full object-cover">
+            <div class="absolute top-4 right-4 bg-secondary text-white text-sm font-bold px-3 py-1 rounded-full">
+              必去
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-3">
+              <h3 class="text-xl font-bold">纳木错</h3>
+              <div class="flex items-center text-yellow-500">
+                <i class="fa fa-star"></i>
+                <span class="ml-1 text-gray-700">4.8</span>
+              </div>
+            </div>
+            <p class="text-gray-600 mb-4 line-clamp-3">
+              西藏三大圣湖之一，海拔4700多米，是世界上海拔最高的咸水湖。湖水湛蓝如天，与周围的雪山相映成趣。
+            </p>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center text-gray-500">
+                <i class="fa fa-map-marker mr-2"></i>
+                <span>当雄县</span>
+              </div>
+              <button class="text-primary hover:text-primary/80 font-medium flex items-center">
+                查看详情 <i class="fa fa-arrow-right ml-2"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 羊卓雍错 -->
+        <div class="attraction-card card-hover rounded-xl overflow-hidden shadow-lg bg-white" data-category="自然景观">
+          <div class="relative h-60">
+            <img src="https://picsum.photos/id/29/800/600" alt="羊卓雍错" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-3">
+              <h3 class="text-xl font-bold">羊卓雍错</h3>
+              <div class="flex items-center text-yellow-500">
+                <i class="fa fa-star"></i>
+                <span class="ml-1 text-gray-700">4.7</span>
+              </div>
+            </div>
+            <p class="text-gray-600 mb-4 line-clamp-3">
+              西藏三大圣湖之一，被誉为"上面的珊瑚湖"。湖面蜿蜒曲折，在不同光线下呈现出层次丰富的蓝色。
+            </p>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center text-gray-500">
+                <i class="fa fa-map-marker mr-2"></i>
+                <span>山南市</span>
+              </div>
+              <button class="text-primary hover:text-primary/80 font-medium flex items-center">
+                查看详情 <i class="fa fa-arrow-right ml-2"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 扎什伦布寺 -->
+        <div class="attraction-card card-hover rounded-xl overflow-hidden shadow-lg bg-white" data-category="宗教圣地,人文古迹">
+          <div class="relative h-60">
+            <img src="https://picsum.photos/id/42/800/600" alt="扎什伦布寺" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-3">
+              <h3 class="text-xl font-bold">扎什伦布寺</h3>
+              <div class="flex items-center text-yellow-500">
+                <i class="fa fa-star"></i>
+                <span class="ml-1 text-gray-700">4.6</span>
+              </div>
+            </div>
+            <p class="text-gray-600 mb-4 line-clamp-3">
+              格鲁派六大寺院之一，历代班禅额尔德尼的驻锡地。寺内建筑气势恢宏，珍藏了大量的佛像、唐卡和经文。
+            </p>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center text-gray-500">
+                <i class="fa fa-map-marker mr-2"></i>
+                <span>日喀则市</span>
+              </div>
+              <button class="text-primary hover:text-primary/80 font-medium flex items-center">
+                查看详情 <i class="fa fa-arrow-right ml-2"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 林芝桃花沟 -->
+        <div class="attraction-card card-hover rounded-xl overflow-hidden shadow-lg bg-white" data-category="自然景观">
+          <div class="relative h-60">
+            <img src="https://picsum.photos/id/15/800/600" alt="林芝桃花沟" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-3">
+              <h3 class="text-xl font-bold">林芝桃花沟</h3>
+              <div class="flex items-center text-yellow-500">
+                <i class="fa fa-star"></i>
+                <span class="ml-1 text-gray-700">4.5</span>
+              </div>
+            </div>
+            <p class="text-gray-600 mb-4 line-clamp-3">
+              每年三月至四月，这里野桃花竞相绽放，铺满山坡，与雪山、青稞田相映成趣，宛如世外桃源。
+            </p>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center text-gray-500">
+                <i class="fa fa-map-marker mr-2"></i>
+                <span>林芝市</span>
+              </div>
+              <button class="text-primary hover:text-primary/80 font-medium flex items-center">
+                查看详情 <i class="fa fa-arrow-right ml-2"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 珠穆朗玛峰 -->
+        <div class="attraction-card card-hover rounded-xl overflow-hidden shadow-lg bg-white" data-category="自然景观">
+          <div class="relative h-60">
+            <img src="https://picsum.photos/id/26/800/600" alt="珠穆朗玛峰" class="w-full h-full object-cover">
+            <div class="absolute top-4 right-4 bg-secondary text-white text-sm font-bold px-3 py-1 rounded-full">
+              必去
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-3">
+              <h3 class="text-xl font-bold">珠穆朗玛峰</h3>
+              <div class="flex items-center text-yellow-500">
+                <i class="fa fa-star"></i>
+                <span class="ml-1 text-gray-700">4.9</span>
+              </div>
+            </div>
+            <p class="text-gray-600 mb-4 line-clamp-3">
+              世界最高峰，海拔8848.86米，位于中尼边境。雄伟壮观，吸引着全世界的登山爱好者和游客。
+            </p>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center text-gray-500">
+                <i class="fa fa-map-marker mr-2"></i>
+                <span>日喀则市定日县</span>
+              </div>
+              <button class="text-primary hover:text-primary/80 font-medium flex items-center">
+                查看详情 <i class="fa fa-arrow-right ml-2"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-12">
+        <button class="px-8 py-3 bg-primary hover:bg-primary/90 text-white rounded-full transition-colors inline-flex items-center">
+          查看更多景点 <i class="fa fa-long-arrow-right ml-2"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 位置与路线 -->
+  <section id="routes" class="py-20 px-6 bg-gray-50">
+    <div class="container mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">根据位置规划路线</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">
+          输入您的位置，我们将为您推荐附近的景点和最佳游览路线
+        </p>
+      </div>
+      
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-3">
+          <!-- 路线信息 -->
+          <div class="p-8 lg:p-10 col-span-1">
+            <h3 class="text-2xl font-bold mb-6">推荐路线</h3>
+            
+            <div id="route-result" class="hidden">
+              <div class="mb-8">
+                <div class="flex items-center mb-4">
+                  <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600 font-bold">
+                    1
+                  </div>
+                  <div class="ml-4">
+                    <h4 class="font-bold text-lg">您的位置</h4>
+                    <p id="user-location" class="text-gray-600">拉萨市城关区</p>
+                  </div>
+                </div>
+                
+                <div class="space-y-6">
+                  <div class="flex items-start">
+                    <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold mt-1">
+                      A
+                    </div>
+                    <div class="ml-4">
+                      <h4 class="font-bold text-lg">布达拉宫</h4>
+                      <p class="text-gray-600 mb-1">距离: 2.5公里 | 预计游览: 3小时</p>
+                      <div class="flex items-center text-sm text-gray-500">
+                        <i class="fa fa-clock-o mr-1"></i>
+                        <span>建议9:00-12:00参观</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-start">
+                    <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold mt-1">
+                      B
+                    </div>
+                    <div class="ml-4">
+                      <h4 class="font-bold text-lg">大昭寺</h4>
+                      <p class="text-gray-600 mb-1">距离: 1.8公里 | 预计游览: 2小时</p>
+                      <div class="flex items-center text-sm text-gray-500">
+                        <i class="fa fa-clock-o mr-1"></i>
+                        <span>建议14:00-16:00参观</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-start">
+                    <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold mt-1">
+                      C
+                    </div>
+                    <div class="ml-4">
+                      <h4 class="font-bold text-lg">八廓街</h4>
+                      <p class="text-gray-600 mb-1">距离: 0.5公里 | 预计游览: 1.5小时</p>
+                      <div class="flex items-center text-sm text-gray-500">
+                        <i class="fa fa-clock-o mr-1"></i>
+                        <span>建议16:30-18:00参观</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="border-t pt-6">
+                <div class="flex justify-between mb-2">
+                  <span class="text-gray-600">总距离</span>
+                  <span class="font-medium">约5公里</span>
+                </div>
+                <div class="flex justify-between mb-2">
+                  <span class="text-gray-600">总时长</span>
+                  <span class="font-medium">约6.5小时</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600">景点数量</span>
+                  <span class="font-medium">3个</span>
+                </div>
+                
+                <button class="mt-6 w-full py-3 bg-secondary hover:bg-secondary/90 text-white rounded-lg transition-colors flex items-center justify-center">
+                  <i class="fa fa-directions mr-2"></i> 获取导航路线
+                </button>
+              </div>
+            </div>
+            
+            <div id="route-placeholder" class="py-12 text-center">
+              <i class="fa fa-map-o text-5xl text-gray-300 mb-4"></i>
+              <p class="text-gray-500">请在上方输入您的位置以获取推荐路线</p>
+            </div>
+          </div>
+          
+          <!-- 地图 -->
+          <div class="bg-gray-200 lg:col-span-2 h-[400px] md:h-[500px] relative">
+            <img src="https://picsum.photos/id/1015/1200/800" alt="西藏地图" class="w-full h-full object-cover">
+            <div class="absolute inset-0 flex items-center justify-center bg-dark/30">
+              <button class="bg-white text-primary px-6 py-3 rounded-lg shadow-lg font-medium hover:bg-gray-100 transition-colors">
+                <i class="fa fa-map-marker mr-2"></i> 加载地图
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 热门路线推荐 -->
+      <div class="mt-20">
+        <h3 class="text-2xl font-bold mb-8 text-center">热门旅游路线</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+            <div class="h-48">
+              <img src="https://picsum.photos/id/1036/800/600" alt="拉萨3日游" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-center mb-3">
+                <h4 class="text-xl font-bold">拉萨3日游</h4>
+                <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">经典</span>
+              </div>
+              <p class="text-gray-600 mb-4">布达拉宫、大昭寺、八廓街、色拉寺、哲蚌寺</p>
+              <div class="flex justify-between items-center text-sm text-gray-500 mb-4">
+                <span><i class="fa fa-calendar mr-1"></i> 3天2晚</span>
+                <span><i class="fa fa-users mr-1"></i> 适合初次进藏</span>
+                <span><i class="fa fa-flag mr-1"></i> 海拔3650米</span>
+              </div>
+              <button class="w-full py-2 border border-primary text-primary hover:bg-primary hover:text-white rounded-lg transition-colors">
+                查看详情
+              </button>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+            <div class="h-48">
+              <img src="https://picsum.photos/id/1039/800/600" alt="纳木错一日游" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-center mb-3">
+                <h4 class="text-xl font-bold">纳木错一日游</h4>
+                <span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-sm">热门</span>
+              </div>
+              <p class="text-gray-600 mb-4">纳木错、念青唐古拉山、那根拉山口</p>
+              <div class="flex justify-between items-center text-sm text-gray-500 mb-4">
+                <span><i class="fa fa-calendar mr-1"></i> 1天</span>
+                <span><i class="fa fa-users mr-1"></i> 适合所有游客</span>
+                <span><i class="fa fa-flag mr-1"></i> 海拔4700米</span>
+              </div>
+              <button class="w-full py-2 border border-primary text-primary hover:bg-primary hover:text-white rounded-lg transition-colors">
+                查看详情
+              </button>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+            <div class="h-48">
+              <img src="https://picsum.photos/id/1037/800/600" alt="林芝4日游" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-center mb-3">
+                <h4 class="text-xl font-bold">林芝4日游</h4>
+                <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm">舒适</span>
+              </div>
+              <p class="text-gray-600 mb-4">八一镇、巴松措、新措、雅鲁藏布大峡谷</p>
+              <div class="flex justify-between items-center text-sm text-gray-500 mb-4">
+                <span><i class="fa fa-calendar mr-1"></i> 4天3晚</span>
+                <span><i class="fa fa-users mr-1"></i> 适合高原适应</span>
+                <span><i class="fa fa-flag mr-1"></i> 海拔2900米</span>
+              </div>
+              <button class="w-full py-2 border border-primary text-primary hover:bg-primary hover:text-white rounded-lg transition-colors">
+                查看详情
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 风景图库 -->
+  <section id="gallery" class="py-20 px-6 bg-white">
+    <div class="container mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">西藏风景图库</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">
+          欣赏西藏壮丽的自然风光和独特的人文景观，感受世界屋脊的魅力
+        </p>
+      </div>
+      
+      <!-- 图片画廊 -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div class="gallery-item relative overflow-hidden rounded-lg aspect-square cursor-pointer group">
+          <img src="https://picsum.photos/id/10/600/600" alt="西藏风景" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-dark/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <div class="text-white text-center p-4">
+              <h3 class="font-bold mb-1">布达拉宫日出</h3>
+              <p class="text-sm text-white/80">拉萨市</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="gallery-item relative overflow-hidden rounded-lg aspect-square cursor-pointer group">
+          <img src="https://picsum.photos/id/28/600/600" alt="西藏风景" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-dark/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <div class="text-white text-center p-4">
+              <h3 class="font-bold mb-1">纳木错星空</h3>
+              <p class="text-sm text-white/80">当雄县</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="gallery-item relative overflow-hidden rounded-lg aspect-square cursor-pointer group">
+          <img src="https://picsum.photos/id/29/600/600" alt="西藏风景" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-dark/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <div class="text-white text-center p-4">
+              <h3 class="font-bold mb-1">羊卓雍错</h3>
+              <p class="text-sm text-white/80">山南市</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="gallery-item relative overflow-hidden rounded-lg aspect-square cursor-pointer group">
+          <img src="https://picsum.photos/id/15/600/600" alt="西藏风景" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-dark/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <div class="text-white text-center p-4">
+              <h3 class="font-bold mb-1">林芝桃花</h3>
+              <p class="text-sm text-white/80">林芝市</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="gallery-item relative overflow-hidden rounded-lg aspect-square cursor-pointer group">
+          <img src="https://picsum.photos/id/26/600/600" alt="西藏风景" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-dark/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <div class="text-white text-center p-4">
+              <h3 class="font-bold mb-1">珠峰日落</h3>
+              <p class="text-sm text-white/80">定日县</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="gallery-item relative overflow-hidden rounded-lg aspect-square cursor-pointer group">
+          <img src="https://picsum.photos/id/42/600/600" alt="西藏风景" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-dark/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <div class="text-white text-center p-4">
+              <h3 class="font-bold mb-1">扎什伦布寺</h3>
+              <p class="text-sm text-white/80">日喀则市</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="gallery-item relative overflow-hidden rounded-lg aspect-square cursor-pointer group">
+          <img src="https://picsum.photos/id/43/600/600" alt="西藏风景" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-dark/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <div class="text-white text-center p-4">
+              <h3 class="font-bold mb-1">羌塘草原</h3>
+              <p class="text-sm text-white/80">那曲市</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="gallery-item relative overflow-hidden rounded-lg aspect-square cursor-pointer group">
+          <img src="https://picsum.photos/id/45/600/600" alt="西藏风景" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-dark/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <div class="text-white text-center p-4">
+              <h3 class="font-bold mb-1">古格王朝遗址</h3>
+              <p class="text-sm text-white/80">阿里地区</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-12">
+        <button class="px-8 py-3 bg-white border border-primary text-primary hover:bg-primary hover:text-white rounded-full transition-colors inline-flex items-center">
+          查看更多照片 <i class="fa fa-picture-o ml-2"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 景点讲解 -->
+  <section class="py-20 px-6 bg-primary/5">
+    <div class="container mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">景点语音讲解</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">
+          聆听专业讲解，深入了解西藏各景点的历史文化和背后的故事
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+          <div class="relative h-48">
+            <img src="https://picsum.photos/id/10/800/600" alt="布达拉宫讲解" class="w-full h-full object-cover">
+            <button class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-white/90 flex items-center justify-center text-primary shadow-lg hover:bg-white transition-colors">
+              <i class="fa fa-play text-2xl"></i>
+            </button>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">布达拉宫讲解</h3>
+            <p class="text-gray-600 mb-4 line-clamp-2">
+              了解布达拉宫的建造历史、建筑特色和藏传佛教文化
+            </p>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center text-gray-500 text-sm">
+                <i class="fa fa-headphones mr-2"></i>
+                <span>30分钟</span>
+              </div>
+              <span class="text-primary font-medium">免费</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+          <div class="relative h-48">
+            <img src="https://picsum.photos/id/28/800/600" alt="纳木错讲解" class="w-full h-full object-cover">
+            <button class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-white/90 flex items-center justify-center text-primary shadow-lg hover:bg-white transition-colors">
+              <i class="fa fa-play text-2xl"></i>
+            </button>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">纳木错讲解</h3>
+            <p class="text-gray-600 mb-4 line-clamp-2">
+              探索圣湖的传说故事、地质形成和生态环境
+            </p>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center text-gray-500 text-sm">
+                <i class="fa fa-headphones mr-2"></i>
+                <span>20分钟</span>
+              </div>
+              <span class="text-primary font-medium">免费</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+          <div class="relative h-48">
+            <img src="https://picsum.photos/id/26/800/600" alt="珠穆朗玛峰讲解" class="w-full h-full object-cover">
+            <button class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-white/90 flex items-center justify-center text-primary shadow-lg hover:bg-white transition-colors">
+              <i class="fa fa-play text-2xl"></i>
+            </button>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">珠穆朗玛峰讲解</h3>
+            <p class="text-gray-600 mb-4 line-clamp-2">
+              聆听世界最高峰的攀登历史、地理特征和科学价值
+            </p>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center text-gray-500 text-sm">
+                <i class="fa fa-headphones mr-2"></i>
+                <span>25分钟</span>
+              </div>
+              <span class="text-primary font-medium">免费</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 旅游指南 -->
+  <section id="info" class="py-20 px-6 bg-white">
+    <div class="container mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">西藏旅游指南</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">
+          了解西藏旅游的必备知识，让您的旅程更加顺利和安全
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <!-- 左侧：旅游注意事项 -->
+        <div>
+          <h3 class="text-2xl font-bold mb-6 flex items-center">
+            <i class="fa fa-exclamation-circle text-secondary mr-3"></i>
+            注意事项
+          </h3>
+          
+          <div class="space-y-6">
+            <div class="flex">
+              <div class="flex-shrink-0 w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-red-500">
+                <i class="fa fa-heartbeat"></i>
+              </div>
+              <div class="ml-4">
+                <h4 class="font-bold text-lg mb-1">高原反应</h4>
+                <p class="text-gray-600">
+                  西藏平均海拔4000米以上，初到西藏可能会有高原反应。建议缓慢行动，避免剧烈运动，多喝水，保证充足睡眠。
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex">
+              <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-500">
+                <i class="fa fa-sun-o"></i>
+              </div>
+              <div class="ml-4">
+                <h4 class="font-bold text-lg mb-1">防晒保暖</h4>
+                <p class="text-gray-600">
+                  西藏紫外线强，需做好防晒措施；早晚温差大，即使夏季也需携带保暖衣物。
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex">
+              <div class="flex-shrink-0 w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-500">
+                <i class="fa fa-cutlery"></i>
+              </div>
+              <div class="ml-4">
+                <h4 class="font-bold text-lg mb-1">饮食适应</h4>
+                <p class="text-gray-600">
+                  西藏饮食以藏餐和川菜为主，初到可能不适应，建议循序渐进，避免暴饮暴食。
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex">
+              <div class="flex-shrink-0 w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-500">
+                <i class="fa fa-book"></i>
+              </div>
+              <div class="ml-4">
+                <h4 class="font-bold text-lg mb-1">文化尊重</h4>
+                <p class="text-gray-600">
+                  尊重当地宗教信仰和风俗习惯，进入寺庙需脱帽、摘墨镜，不随意拍照，不触摸佛像和经文。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 右侧：最佳旅游时间和装备 -->
+        <div>
+          <h3 class="text-2xl font-bold mb-6 flex items-center">
+            <i class="fa fa-calendar-check-o text-secondary mr-3"></i>
+            最佳旅游时间
+          </h3>
+          
+          <div class="bg-gray-50 rounded-xl p-6 mb-8">
+            <canvas id="travelChart" width="400" height="200"></canvas>
+          </div>
+          
+          <h3 class="text-2xl font-bold mb-6 flex items-center">
+            <i class="fa fa-suitcase text-secondary mr-3"></i>
+            必备装备
+          </h3>
+          
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-gray-50 rounded-lg p-4 flex items-center">
+              <i class="fa fa-medkit text-primary text-xl mr-3"></i>
+              <span>高原反应药品</span>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-4 flex items-center">
+              <i class="fa fa-sun-o text-primary text-xl mr-3"></i>
+              <span>防晒霜、墨镜</span>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-4 flex items-center">
+              <i class="fa fa-tshirt text-primary text-xl mr-3"></i>
+              <span>保暖衣物</span>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-4 flex items-center">
+              <i class="fa fa-camera text-primary text-xl mr-3"></i>
+              <span>相机、充电宝</span>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-4 flex items-center">
+              <i class="fa fa-water text-primary text-xl mr-3"></i>
+              <span>保温水壶</span>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-4 flex items-center">
+              <i class="fa fa-id-card text-primary text-xl mr-3"></i>
+              <span>身份证、边防证</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订阅区域 -->
+  <section class="py-16 px-6 bg-primary text-white">
+    <div class="container mx-auto">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-3xl font-bold mb-4">获取最新西藏旅游资讯</h2>
+        <p class="mb-8 opacity-90">
+          订阅我们的 newsletter，获取最新的西藏旅游攻略、景点动态和旅行优惠
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+          <input 
+            type="email" 
+            placeholder="输入您的邮箱地址" 
+            class="flex-1 px-4 py-3 rounded-lg text-dark focus:outline-none focus:ring-2 focus:ring-secondary"
+          >
+          <button class="bg-secondary hover:bg-secondary/90 text-white px-6 py-3 rounded-lg transition-colors font-medium">
+            立即订阅
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white pt-16 pb-8 px-6">
+    <div class="container mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div>
+          <div class="flex items-center space-x-2 mb-6">
+            <i class="fa fa-mountain text-2xl text-secondary"></i>
+            <span class="text-xl font-bold">西藏旅游攻略</span>
+          </div>
+          <p class="text-gray-400 mb-6">
+            探索世界屋脊的神秘与美丽，提供最全面的西藏旅游信息和攻略。
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary transition-colors">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary transition-colors">
+              <i class="fa fa-wechat"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary transition-colors">
+              <i class="fa fa-instagram"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary transition-colors">
+              <i class="fa fa-youtube-play"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-bold mb-6">快速链接</h3>
+          <ul class="space-y-3">
+            <li><a href="#home" class="text-gray-400 hover:text-secondary transition-colors">首页</a></li>
+            <li><a href="#attractions" class="text-gray-400 hover:text-secondary transition-colors">景点</a></li>
+            <li><a href="#routes" class="text-gray-400 hover:text-secondary transition-colors">路线</a></li>
+            <li><a href="#gallery" class="text-gray-400 hover:text-secondary transition-colors">风景图库</a></li>
+            <li><a href="#info" class="text-gray-400 hover:text-secondary transition-colors">旅游指南</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-bold mb-6">热门目的地</h3>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-400 hover:text-secondary transition-colors">拉萨</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-secondary transition-colors">纳木错</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-secondary transition-colors">林芝</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-secondary transition-colors">日喀则</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-secondary transition-colors">阿里</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-bold mb-6">联系我们</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <i class="fa fa-map-marker text-secondary mt-1 mr-3"></i>
+              <span class="text-gray-400">西藏自治区拉萨市城关区</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-phone text-secondary mr-3"></i>
+              <span class="text-gray-400">400-123-4567</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-envelope text-secondary mr-3"></i>
+              <span class="text-gray-400">info@xizang-tour.com</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+        <p>© 2023 西藏旅游攻略网 版权所有 | 藏ICP备12345678号</p>
+        <p class="mt-2">温馨提示：尊重当地文化，保护高原环境，文明旅游</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 图片查看器模态框 -->
+  <div id="image-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-black/90" id="modal-backdrop"></div>
+    <div class="relative z-10 max-w-4xl w-full px-4">
+      <button id="close-modal" class="absolute -top-12 right-4 text-white text-2xl hover:text-gray-300">
+        <i class="fa fa-times"></i>
+      </button>
+      <img id="modal-image" src="" alt="大图预览" class="w-full h-auto rounded-lg">
+      <div class="mt-4 text-white text-center">
+        <h3 id="modal-title" class="text-xl font-bold"></h3>
+        <p id="modal-location" class="text-gray-300"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-primary', 'shadow-md');
+        navbar.classList.remove('bg-transparent');
+      } else {
+        navbar.classList.remove('bg-primary', 'shadow-md');
+        navbar.classList.add('bg-transparent');
+      }
+    });
+    
+    // 移动端菜单切换
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    
+    // 景点分类筛选
+    const filterButtons = document.querySelectorAll('.attraction-filter');
+    const attractionCards = document.querySelectorAll('.attraction-card');
+    
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // 更新按钮样式
+        filterButtons.forEach(btn => {
+          btn.classList.remove('bg-primary', 'text-white');
+          btn.classList.add('bg-gray-200', 'hover:bg-gray-300');
+        });
+        button.classList.remove('bg-gray-200', 'hover:bg-gray-300');
+        button.classList.add('bg-primary', 'text-white');
+        
+        const category = button.textContent;
+        
+        // 筛选景点
+        attractionCards.forEach(card => {
+          if (category === '全部' || card.dataset.category.includes(category)) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+    
+    // 位置搜索功能
+    const searchBtn = document.getElementById('search-btn');
+    const locationInput = document.getElementById('location-input');
+    const routeResult = document.getElementById('route-result');
+    const routePlaceholder = document.getElementById('route-placeholder');
+    const userLocation = document.getElementById('user-location');
+    
+    searchBtn.addEventListener('click', () => {
+      if (locationInput.value.trim() !== '') {
+        userLocation.textContent = locationInput.value.trim();
+        routePlaceholder.classList.add('hidden');
+        routeResult.classList.remove('hidden');
+        
+        // 滚动到路线部分
+        document.getElementById('routes').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+    
+    // 图片画廊模态框
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const imageModal = document.getElementById('image-modal');
+    const modalImage = document.getElementById('modal-image');
+    const modalTitle = document.getElementById('modal-title');
+    const modalLocation = document.getElementById('modal-location');
+    const closeModal = document.getElementById('close-modal');
+    const modalBackdrop = document.getElementById('modal-backdrop');
+    
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        const title = item.querySelector('h3').textContent;
+        const location = item.querySelector('p').textContent;
+        
+        modalImage.src = img.src;
+        modalTitle.textContent = title;
+        modalLocation.textContent = location;
+        imageModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    
+    function hideModal() {
+      imageModal.classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+    
+    closeModal.addEventListener('click', hideModal);
+    modalBackdrop.addEventListener('click', hideModal);
+    
+    // 最佳旅游时间图表
+    const ctx = document.getElementById('travelChart').getContext('2d');
+    const travelChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+        datasets: [{
+          label: '适宜度',
+          data: [60, 65, 75, 85, 90, 85, 80, 85, 95, 90, 75, 65],
+          backgroundColor: [
+            'rgba(59, 130, 246, 0.6)',
+            'rgba(59, 130, 246, 0.6)',
+            'rgba(59, 130, 246, 0.6)',
+            'rgba(245, 158, 11, 0.6)',
+            'rgba(245, 158, 11, 0.6)',
+            'rgba(245, 158, 11, 0.6)',
+            'rgba(59, 130, 246, 0.6)',
+            'rgba(59, 130, 246, 0.6)',
+            'rgba(245, 158, 11, 0.6)',
+            'rgba(245, 158, 11, 0.6)',
+            'rgba(59, 130, 246, 0.6)',
+            'rgba(59, 130, 246, 0.6)'
+          ],
+          borderColor: [
+            'rgba(59, 130, 246, 1)',
+            'rgba(59, 130, 246, 1)',
+            'rgba(59, 130, 246, 1)',
+            'rgba(245, 158, 11, 1)',
+            'rgba(245, 158, 11, 1)',
+            'rgba(245, 158, 11, 1)',
+            'rgba(59, 130, 246, 1)',
+            'rgba(59, 130, 246, 1)',
+            'rgba(245, 158, 11, 1)',
+            'rgba(245, 158, 11, 1)',
+            'rgba(59, 130, 246, 1)',
+            'rgba(59, 130, 246, 1)'
+          ],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100,
+            title: {
+              display: true,
+              text: '适宜度评分'
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            display: false
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                const value = context.raw;
+                let recommendation = '';
+                
+                if (value >= 90) recommendation = '最佳旅游时间';
+                else if (value >= 80) recommendation = '非常适宜旅游';
+                else if (value >= 70) recommendation = '适宜旅游';
+                else recommendation = '可以旅游，需注意天气';
+                
+                return recommendation;
+              }
+            }
+          }
+        }
+      }
+    });
+    
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          targetElement.scrollIntoView({
+            behavior: 'smooth'
+          });
+          
+          // 关闭移动菜单（如果打开）
+          if (!mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
